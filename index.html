@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!-- 使っている部品: PDF.js (Mozilla, Apache License 2.0) / pdf-lib (Andrew Dillon, MIT License) / BIZ UDGothic, BIZ UDMincho (The BIZ UDGothic Project Authors, The BIZ UDMincho Project Authors, SIL Open Font License 1.1 https://openfontlicense.org) -->
-<html lang="ja"><head><meta charset="utf-8"><title>朱入れPDF</title>
+<html lang="ja"><head><meta charset="utf-8"><title>Akane PDF</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="PDFの並べ替え、ページ番号、文字の打ち直し、書きこみ、読み上げ、PowerPointなどへの書き出し。ファイルは外へ送りません。"><meta name="theme-color" content="#f6f8f8"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="description" content="PDFの並べ替え、ページ番号、文字の打ち直し、書きこみ、読み上げ、PowerPointなどへの書き出し。ファイルは外へ送りません。"><meta name="theme-color" content="#f6f8f8"><meta name="apple-mobile-web-app-title" content="Akane PDF"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
 :root{--ink:#1b2830;--sub:#5b6a73;--bg:#d9dfe2;--pn:#f6f8f8;--ln:#c3ccd1;--ac:#c43a20;--as:#fbe6e0;--fo:#176b87}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -62,7 +62,7 @@ body.dr #st{box-shadow:inset 0 0 0 4px var(--ac)}
 @media(prefers-reduced-motion:no-preference){.cd.an{transition:transform .17s ease-out}}
 @media(max-width:820px){main{grid-template-columns:1fr}aside{position:fixed;right:0;top:52px;bottom:0;width:268px;transform:translateX(100%)}}
 </style></head><body>
-<header><h1><b>朱入れ</b>PDF</h1><button id="op">開く・足す</button><input id="fi" type="file" accept=".pdf,application/pdf,image/png,image/jpeg" multiple hidden>
+<header><h1><b>Akane</b> PDF</h1><button id="op">開く・足す</button><input id="fi" type="file" accept=".pdf,application/pdf,image/png,image/jpeg" multiple hidden>
 <div class="seg" role="group" aria-label="画面"><button data-v="grid" aria-pressed="true">ならべる</button><button data-v="edit" aria-pressed="false">読む・直す</button></div>
 <span id="nm"></span><div class="seg"><button id="un" class="ic" title="もどす（⌘Z）" aria-label="もどす"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5"/><path d="M4 10h10a5 5 0 0 1 0 10h-3" /></svg></button><button id="re" class="ic" title="やり直す（⇧⌘Z）" aria-label="やり直す"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 5 5-5 5"/><path d="M20 10H10a5 5 0 0 0 0 10h3"/></svg></button></div><button id="ex" aria-haspopup="true">書き出す</button><button id="sv" class="p" title="⌘S">保存</button></header>
 <div id="em" hidden><label class="c" id="eo"><input type="checkbox" checked><span></span></label><label class="c" id="ec"><input type="checkbox" checked><span>コメントも入れる（Word・Excelには入りません）</span></label><button data-x="pptx"><b>PowerPoint</b>文字・図・表を、別々に動かして直せます</button><button data-x="docx"><b>Word</b>文章と表を組み直します</button><button data-x="xlsx"><b>Excel</b>表をマスに入れます。1ページが1シート</button><button data-x="pdf"><b>PDF</b>見た目はそのまま</button><button data-x="png"><b>画像（PNG）</b>きれい。資料に貼るとき</button><button data-x="jpg"><b>画像（JPEG）</b>軽い。写真が多いとき</button></div>
@@ -670,7 +670,7 @@ async function build(ps,flat){const lo=ps.find(p=>p.src.lock);if(lo)throw Error(
     for(const a of AN){if(a.t==='cm'){const{L:ls,h}=cmL(a),f=await ft(a.f);if(a.tip)pg.drawSvgPath(leader(a,h),{x:0,y:g.H,borderColor:rgb(a.c),borderWidth:1.1,borderLineCap:L.LineCapStyle.Round});pg.drawRectangle({x:a.x,y:g.H-a.y-h,width:a.w,height:h,color:rgb(pale(a.c)),borderColor:rgb(a.c),borderWidth:1.1});ls.forEach((s,k)=>{if(s.trim())txt(pg,f,s,a.x+CP,g.H-a.y-CP-a.z*(ASC+LH*k),a.z,hx3('#1b2830'))})}else if(a.t==='hl'||a.t==='wh')pg.drawRectangle({x:a.x,y:g.H-a.y-a.h,width:a.w,height:a.h,color:rgb(a.t==='wh'?'#ffffff':a.c),...(a.t==='hl'?{blendMode:L.BlendMode.Multiply}:{})});else if(a.t==='rc')pg.drawRectangle({x:a.x,y:g.H-a.y-a.h,width:a.w,height:a.h,borderColor:rgb(a.c),borderWidth:a.lw});else if(a.p||a.t==='el')pg.drawSvgPath(pathOf(a),{x:0,y:g.H,borderColor:rgb(a.c),borderWidth:a.lw,borderLineCap:L.LineCapStyle.Round});else if(a.t==='tx'){const f=await ft(a.f);a.s.split('\n').forEach((s,k)=>{if(s)txt(pg,f,s,a.x,g.H-a.y-a.z*(ASC+LH*k),a.z,hx3(a.c))})}}
     if(lb){const n=S.num,f=await ft(n.font),w=f.widthOfTextAtSize(lb,n.size),m=n.mm*MM;txt(pg,f,lb,{l:m,c:(g.W-w)/2,r:g.W-m-w}[n.pos[1]],n.pos[0]==='t'?g.H-m-n.size*.8:m,n.size,[0,0,0])}}
   Object.values(F).forEach(f=>f.finish());
-  out.setTitle(S.name.replace(/\.[^.]+$/,''));out.setProducer('朱入れPDF');return out.save()}
+  out.setTitle(S.name.replace(/\.[^.]+$/,''));out.setProducer('Akane PDF');return out.save()}
 async function save(ps,suf,part){if(!ps.length)return;closeEd();await busy('保存しています',async()=>{const b=await build(ps),u=URL.createObjectURL(new Blob([b],{type:'application/pdf'})),n=S.name.replace(/\.[^.]+$/,'')+suf+'.pdf';el('a',{href:u,download:n}).click();setTimeout(()=>URL.revokeObjectURL(u),6e4);if(ps===S.pages&&!part)S.dirty=false;say(`「${n}」をダウンロードに保存しました`)})}
 $('#sv').onclick=()=>save(S.pages,'_編集');
 const down=(b,n)=>{const u=URL.createObjectURL(b);el('a',{href:u,download:n}).click();setTimeout(()=>URL.revokeObjectURL(u),6e4);say(`「${n}」をダウンロードに保存しました`)};
