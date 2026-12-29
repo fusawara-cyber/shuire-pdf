@@ -1,0 +1,1 @@
+window.__say=[];Object.defineProperty(window,'speechSynthesis',{value:{speak(u){__say.push(u.text);this.t=setTimeout(()=>u.onend&&u.onend({}),120)},cancel(){clearTimeout(this.t)},getVoices(){return[]},addEventListener(){}}});

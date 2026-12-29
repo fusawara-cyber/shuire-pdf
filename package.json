@@ -1,0 +1,1 @@
+{"name":"akane-pdf","private":true,"description":"Akane PDF の組み立てに使う部品","devDependencies":{"pdfjs-dist":"3.11.174","pdf-lib":"1.17.1","@expo-google-fonts/biz-udgothic":"0.4.0","@expo-google-fonts/biz-udmincho":"0.4.0"}}
