@@ -24,7 +24,7 @@ with sync_playwright() as p:
     def drag(a,b2,c2,d):q.mouse.move(*P(a,b2));q.mouse.down();q.mouse.move(*P((a+c2)/2,(b2+d)/2+4),steps=5);q.mouse.move(*P(c2,d),steps=5);q.mouse.up();q.wait_for_timeout(150)
     T('蛍光ペン');drag(90,195,300,212);q.locator('#tb button').filter(has_text='ペン').nth(1).click();drag(100,300,250,330);T('四角');drag(80,240,330,290);T('矢印');drag(420,300,330,265)
     q.locator('#tb button').filter(has_text='文字').nth(1).click();q.mouse.click(*P(340,310));q.wait_for_timeout(300);q.keyboard.type('要確認です');q.mouse.click(*P(520,420));q.wait_for_timeout(500);q.screenshot(path=O+'7.png');print('an',q.evaluate('S.pages[0].an.map(a=>a.t)'))
-    q.click('#ac');q.wait_for_timeout(800);print('ai',q.inner_text('#to'));print(q.evaluate('textOf(S.pages[0]).then(t=>t.full)')[:420]);print('tts',q.evaluate('TT.build(S.pages[0]).then(o=>o.slice(0,7).map(x=>x.t+"/"+x.r.length))'))
+    q.click('#ac');q.click('#ky');q.wait_for_timeout(800);print('ai',q.inner_text('#to'));print(q.evaluate('textOf(S.pages[0]).then(t=>t.full)')[:420]);print('tts',q.evaluate('TT.build(S.pages[0]).then(o=>o.slice(0,7).map(x=>x.t+"/"+x.r.length))'))
     with q.expect_download() as d:q.click('#sv')
     d.value.save_as('test/out/out.pdf');print(d.value.suggested_filename,os.path.getsize('test/out/out.pdf')//1024,'KB')
     n=len(q.evaluate('UN'));[q.keyboard.press('Meta+z') for _ in range(n)];q.wait_for_timeout(600);print('undo',q.evaluate('[S.pages.length,UN.length,S.pages.map(p=>p.an.length)]'))

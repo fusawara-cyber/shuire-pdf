@@ -21,7 +21,7 @@ with sync_playwright() as p:
     ed='''async([f,t,o])=>{const p=S.pages[0],Q=await parasOf(p),k=Q.findIndex(q=>q.text.includes(f));await apply(p.id,k,Q[k].text.replace(f,t),o||{})}'''
     q.evaluate(ed,['20日（水）','20日（木）']);q.evaluate(ed,['写真を使い','写真をを使い'])
     q.click('[data-v=edit]');q.wait_for_timeout(1200);q.click('#rs');q.wait_for_timeout(700);q.screenshot(path=O+'r0.png');print('n',q.inner_text('#sn'))
-    q.evaluate("$('#sa').click()");q.wait_for_timeout(300);q.fill('#sp textarea','なにか\n5｜さて、標記の研修会を次のとおり実施いたします。｜短く\n| 7 | おかしい文 | 理由です |');q.click('#sg');q.wait_for_timeout(300);print('ai',q.inner_text('#to'),q.inner_text('#sn'));q.screenshot(path=O+'r1.png')
+    q.evaluate("$('#sa').click()");q.click('#ky');q.wait_for_timeout(300);q.fill('#sp textarea','なにか\n5｜さて、標記の研修会を次のとおり実施いたします。｜短く\n| 7 | おかしい文 | 理由です |');q.click('#sg');q.wait_for_timeout(300);print('ai',q.inner_text('#to'),q.inner_text('#sn'));q.screenshot(path=O+'r1.png')
     q.locator('.sr',has_text='曜日です').locator('button',has_text='PDFの文字を直す').click();q.wait_for_timeout(1200);q.screenshot(path=O+'r2.png');print('ed',q.evaluate("!!ED&&ED.querySelector('textarea').value"));q.keyboard.press('Escape')
     q.evaluate("window.__hold=1");q.click('#rs');q.wait_for_timeout(500);q.click('#sb');q.wait_for_timeout(200);q.evaluate("TT.i=5;TT.redo()");q.wait_for_timeout(500);q.screenshot(path=O+'r3.png');print('say',q.evaluate("__say.slice(-1)[0]"),'|',q.inner_text('#cp mark'))
     q.click('#pn');q.wait_for_timeout(400);print(q.inner_text('#cp'));q.click('#pe');q.wait_for_timeout(400);print('pause',q.evaluate('TT.paused'),q.evaluate("document.activeElement.value"));q.click('#sx');q.click('#rx')

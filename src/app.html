@@ -71,6 +71,7 @@ body.dr #st{box-shadow:inset 0 0 0 4px var(--ac)}
 .sm,#bn,#bx,.la{display:none!important}#mt{display:flex;gap:6px;align-items:center;padding:7px 12px;background:#eef2f3;border-bottom:1px solid var(--ln);flex:none}#mn{color:var(--sub);font-size:12.5px}
 @media(pointer:coarse){.cd{touch-action:pan-y}.cd,.cd *{-webkit-touch-callout:none}.hd{width:24px;height:24px;margin:-12px 0 0 -12px}button{min-height:40px}}
 #gv{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:85;width:min(420px,calc(100vw - 24px));background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px;box-shadow:0 14px 44px #1b283066}#gn{overflow-wrap:anywhere}#gv p{margin:5px 0 4px;color:var(--sub);font-size:13px}
+#ak{position:fixed;inset:0;background:#1b283066;z-index:75;display:grid;place-items:center;padding:20px}#ak>div{background:var(--pn);border-radius:12px;width:min(460px,100%);padding:18px 20px;box-shadow:0 18px 50px #1b283066;border-top:5px solid var(--ac)}#ak p{margin:8px 0 0}#kw{color:#93260f;font-weight:600}#ak .r{margin-top:16px}
 /* iPhone */
 .mb{grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 .mb header{padding:calc(6px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left));gap:6px}.mb header h1,.mb .vw{display:none}.mb header>button{padding:3px 10px}.mb #nm{font-size:12px}.mb .ic{width:40px}
@@ -112,7 +113,8 @@ body.dr #st{box-shadow:inset 0 0 0 4px var(--ac)}
 </aside></main>
 <nav id="bn" aria-label="画面"><button data-v="grid" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg>ならべる</button><button data-v="edit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.500l3 3L8 19z"/><path d="M14 7l3 3"/></svg>読む・直す</button><button id="bs" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>設定</span></button></nav>
 <div id="bk" hidden></div>
-<div id="gv" hidden role="dialog" aria-label="できたファイル"><b id="gn"></b><p>「ファイル」に保存したり、メールなどで送ったりできます。</p><div class="r"><button id="gx">閉じる</button><button id="gg" class="p">保存先・送り先を選ぶ</button></div></div>
+<div id="gv" hidden role="dialog" aria-label="できたファイル"><b id="gn"></b><p>まだ外へは出ていません。次の画面でメールやクラウド（iCloudなど）を選ぶと、そこへファイルが送られます。機械の中だけに置くときは「ファイル」の「このiPhone内（このiPad内）」を選んでください。</p><div class="r"><button id="gx">閉じる</button><button id="gg" class="p">保存先・送り先を選ぶ</button></div></div>
+<div id="ak" hidden role="alertdialog" aria-modal="true" aria-labelledby="kq" aria-describedby="ka"><div><b id="kq"></b><p id="ka"></p><p id="kw"></p><div class="r"><button id="ko">やめる</button><button id="ky" class="p"></button></div></div></div>
 <div id="to" role="status" hidden></div><div id="bz" hidden>しばらくお待ちください</div>
 <div id="sc" hidden role="dialog" aria-label="読み原稿"><div><header><h2>読む前の確認</h2><span id="sn"></span><span style="flex:1"></span><div class="seg"><button data-f="f">気になる文</button><button data-f="all">すべての文</button></div></header>
 <div id="sl"></div>
