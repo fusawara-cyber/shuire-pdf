@@ -1,11 +1,12 @@
 import os;ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT);os.makedirs('test/out/x',exist_ok=True)
 from playwright.sync_api import sync_playwright
+from matsu import matsu
 O='test/out/'
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for W,H in((1440,860),(1000,1000)):
         q=b.new_context(viewport={'width':W,'height':H}).new_page();q.on('pageerror',lambda e:print('ERR',e));q.on('console',lambda m:print('CON',m.text[:200]) if m.type in('error','warning') else None)
-        q.goto('file://'+ROOT+'/index.html');q.set_input_files('#fi',['test/pdf/annai.pdf','test/pdf/slide.pdf','test/pdf/kaiten.pdf']);q.wait_for_function('S.pages.length>8',polling=200);q.wait_for_timeout(1500);print(q.inner_text('#ln'))
+        q.goto('file://'+ROOT+'/index.html');q.set_input_files('#fi',['test/pdf/annai.pdf','test/pdf/slide.pdf','test/pdf/kaiten.pdf']);matsu(q,'S.pages.length>8',polling=200);q.wait_for_timeout(1500);print(q.inner_text('#ln'))
         q.locator('.cd').nth(5).click();q.wait_for_timeout(700);print(q.inner_text('#ln'));q.screenshot(path=O+f'L{W}.png')
         if W==1440:
             q.keyboard.press('ArrowLeft');q.wait_for_timeout(300);print(q.inner_text('#ln'));q.click('#lx');q.click('#lx');q.wait_for_timeout(500);print(q.inner_text('#ln'))

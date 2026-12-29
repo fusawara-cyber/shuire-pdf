@@ -1,10 +1,11 @@
 import os;ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT);os.makedirs('test/out/x',exist_ok=True)
 from playwright.sync_api import sync_playwright
+from matsu import matsu
 import subprocess
 O='test/out/'
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');q=b.new_context(viewport={'width':1440,'height':860},accept_downloads=True).new_page();q.on('pageerror',lambda e:print('ERR',e));q.on('console',lambda m:print('CON',m.text[:200]) if m.type in('error','warning') else None)
-    q.goto('file://'+ROOT+'/index.html');q.set_input_files('#fi','test/pdf/annai.pdf');q.wait_for_function('S.pages.length>3',polling=200);q.click('[data-v=edit]');q.wait_for_timeout(1500)
+    q.goto('file://'+ROOT+'/index.html');q.set_input_files('#fi','test/pdf/annai.pdf');matsu(q,'S.pages.length>3',polling=200);q.click('[data-v=edit]');q.wait_for_timeout(1500)
     R=q.evaluate('(()=>{const r=PG.get(S.pages[0].id).getBoundingClientRect();return[r.x,r.y,zoom]})()');P=lambda a,c:(R[0]+a*R[2],R[1]+c*R[2]);T=lambda n:q.locator('#tb button',has_text=n).first.click()
     def drag(a,c,e,f):q.mouse.move(*P(a,c));q.mouse.down();q.mouse.move(*P((a+e)/2,(c+f)/2),steps=4);q.mouse.move(*P(e,f),steps=4);q.mouse.up();q.wait_for_timeout(350)
     T('コメント');q.wait_for_timeout(100);drag(240,218,360,268);q.keyboard.type('曜日を確かめてください。水曜日で合っていますか？\n担当：事務局 ABC long');q.wait_for_timeout(200);q.screenshot(path=O+'k0.png');q.mouse.click(*P(560,330));q.wait_for_timeout(500);q.screenshot(path=O+'k1.png');print(q.evaluate('S.pages[0].an'))

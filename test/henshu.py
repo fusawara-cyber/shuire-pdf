@@ -1,12 +1,13 @@
 import os;ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT);os.makedirs('test/out/x',exist_ok=True)
 from playwright.sync_api import sync_playwright
+from matsu import matsu
 import pypdfium2 as pd,subprocess,os
 O='test/out/';os.makedirs(O,exist_ok=True)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');c=b.new_context(viewport={'width':1280,'height':800},accept_downloads=True);q=c.new_page()
     q.on('pageerror',lambda e:print('ERR',e));q.on('console',lambda m:print('CON',m.text[:200]) if m.type in('error','warning') else None)
     q.goto('file://'+ROOT+'/index.html');q.wait_for_timeout(500);q.screenshot(path=O+'0.png')
-    q.set_input_files('#fi',['test/pdf/annai.pdf','test/pdf/ichi.pdf','test/pdf/kaiten.pdf']);q.wait_for_function('S.pages.length>4',polling=200);q.wait_for_timeout(2500);print('pages',q.evaluate('S.pages.length'));q.screenshot(path=O+'1.png')
+    q.set_input_files('#fi',['test/pdf/annai.pdf','test/pdf/ichi.pdf','test/pdf/kaiten.pdf']);matsu(q,'S.pages.length>4',polling=200);q.wait_for_timeout(2500);print('pages',q.evaluate('S.pages.length'));q.screenshot(path=O+'1.png')
     ids=q.evaluate('S.pages.map(p=>p.id)')
     B=lambda i:q.evaluate('i=>{const r=cards.get(i).getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]}',i)
     x,y=B(ids[4]);q.mouse.click(x,y);x2,y2=B(ids[2]);q.keyboard.down('Meta');q.mouse.click(x2,y2);q.keyboard.up('Meta')

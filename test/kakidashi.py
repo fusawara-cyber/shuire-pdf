@@ -1,12 +1,13 @@
 import os;ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT);os.makedirs('test/out/x',exist_ok=True)
 from playwright.sync_api import sync_playwright
+from matsu import matsu
 import subprocess,os,glob
 O='test/out/';subprocess.run('rm -rf test/out/x;mkdir -p test/out/x',shell=True)
 MOCK=open('test/koe.js').read().replace('u.onend&&u.onend({})','(u.onboundary&&u.onboundary({name:"word",charIndex:4,charLength:3}),window.__hold||u.onend&&u.onend({}))')
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     def pg(f,n):
-        c=b.new_context(viewport={'width':1440,'height':860},accept_downloads=True);q=c.new_page();q.add_init_script(MOCK);q.on('pageerror',lambda e:print('ERR',e));q.on('console',lambda m:print('CON',m.text[:200]) if m.type in('error','warning') else None);q.goto('file://'+ROOT+'/index.html');q.set_input_files('#fi',f);q.wait_for_function(f'S.pages.length>={n}',polling=200);q.wait_for_timeout(1200);return q
+        c=b.new_context(viewport={'width':1440,'height':860},accept_downloads=True);q=c.new_page();q.add_init_script(MOCK);q.on('pageerror',lambda e:print('ERR',e));q.on('console',lambda m:print('CON',m.text[:200]) if m.type in('error','warning') else None);q.goto('file://'+ROOT+'/index.html');q.set_input_files('#fi',f);matsu(q,f'S.pages.length>={n}',polling=200);q.wait_for_timeout(1200);return q
     q=pg('test/pdf/slide.pdf',3);q.click('#ex');q.wait_for_timeout(200);q.screenshot(path=O+'e0.png');q.click('#ex')
     for k in ('pptx','docx','xlsx','png','jpg'):
         q.click('#ex')

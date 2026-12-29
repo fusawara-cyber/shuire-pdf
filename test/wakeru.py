@@ -1,6 +1,7 @@
 """分けて保存：すき間、並べ替え・消す・もどすとの関係、別々のPDF、iPhoneの画面"""
 import os;ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT);os.makedirs('test/out/x',exist_ok=True)
 from playwright.sync_api import sync_playwright
+from matsu import matsu
 import pypdfium2 as P
 O='test/out/'
 SH="navigator.canShare=()=>true;navigator.share=async o=>{window.__sh=o.files.map(f=>f.name)};"
@@ -10,7 +11,7 @@ def ok(n,a,b):
     global bad
     print('OK' if a==b else 'NG',n,a,'' if a==b else f'（正しくは {b}）');bad+=a!=b
 def start(q):
-    q.on('pageerror',lambda e:ok('エラー',str(e),''));q.goto('file://'+ROOT+'/index.html');q.set_input_files('#fi',F);q.wait_for_function('S.pages.length>8',polling=200);q.wait_for_timeout(1200)
+    q.on('pageerror',lambda e:ok('エラー',str(e),''));q.goto('file://'+ROOT+'/index.html');q.set_input_files('#fi',F);matsu(q,'S.pages.length>8',polling=200);q.wait_for_timeout(1200)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     q=b.new_context(viewport={'width':1440,'height':860},accept_downloads=True).new_page();start(q)

@@ -1,1 +1,2 @@
-window.__say=[];Object.defineProperty(window,'speechSynthesis',{value:{speak(u){__say.push(u.text);this.t=setTimeout(()=>u.onend&&u.onend({}),120)},cancel(){clearTimeout(this.t)},getVoices(){return[]},addEventListener(){}}});
+window.__say=[];window.__voice=[];window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};
+Object.defineProperty(window,'speechSynthesis',{value:{speak(u){__say.push(u.text);if(u.text.trim())__voice.push(u.voice&&u.voice.name);this.t=setTimeout(()=>u.onend&&u.onend({}),120)},cancel(){clearTimeout(this.t)},getVoices(){return window.__vs||[{name:'Google 日本語',lang:'ja-JP',voiceURI:'g',localService:false},{name:'Kyoko',lang:'ja-JP',voiceURI:'k',localService:true}]},addEventListener(){}}});

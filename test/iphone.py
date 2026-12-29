@@ -1,5 +1,6 @@
 import os;ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(ROOT);os.makedirs('test/out/x',exist_ok=True)
 from playwright.sync_api import sync_playwright
+from matsu import matsu
 import json
 O='test/out/'
 MOCK=open('test/koe.js').read()
@@ -15,7 +16,7 @@ with sync_playwright() as p:
         q.wait_for_timeout(120);T('touchEnd');q.wait_for_timeout(350)
     def tap(x,y):T('touchStart',(x,y));T('touchEnd');q.wait_for_timeout(40)
     q.goto('file://'+ROOT+'/index.html');q.wait_for_timeout(400);q.screenshot(path=O+'m0.png')
-    q.set_input_files('#fi',['test/pdf/annai.pdf','test/pdf/slide.pdf','test/pdf/kaiten.pdf','test/pdf/annai.pdf']);q.wait_for_function('S.pages.length>12',polling=200);q.wait_for_timeout(1500);q.evaluate("$('#to').hidden=true");q.screenshot(path=O+'m1.png')
+    q.set_input_files('#fi',['test/pdf/annai.pdf','test/pdf/slide.pdf','test/pdf/kaiten.pdf','test/pdf/annai.pdf']);matsu(q,'S.pages.length>12',polling=200);q.wait_for_timeout(1500);q.evaluate("$('#to').hidden=true");q.screenshot(path=O+'m1.png')
     ids=q.evaluate('S.pages.map(p=>p.id)');B=lambda i:q.evaluate('i=>{const r=cards.get(i).getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]}',i);od=lambda:[ids.index(i)+1 for i in q.evaluate('S.pages.map(p=>p.id)')]
     swipe(B(ids[4]),(200,250));print('scroll',q.evaluate("$('#st').scrollTop"),od()==list(range(1,14)),q.evaluate('S.sel.size'));q.evaluate("$('#st').scrollTop=0");q.wait_for_timeout(200)
     a=B(ids[4]);d=B(ids[0]);T('touchStart',a);q.wait_for_timeout(450)
